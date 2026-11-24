@@ -17,5 +17,10 @@ spring:
               predicates:
                 - Path=/facturas/**
 
+            - id: clientes-service
+              uri: ${CLIENTES_SERVICE_URL:http://localhost:8083}
+              predicates:
+                - Path=/clientes/**
+
 server:
   port: 8080

@@ -1,4 +1,4 @@
-package com.gateway.api_gateway;
+ package com.gateway.api_gateway;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,7 +11,6 @@ import java.util.List;
 @Component
 public class CorsFilter implements Filter {
 
-    // Añade aquí cualquier origen desde el que sirvas el frontend
     private static final List<String> ALLOWED_ORIGINS = List.of(
             "http://localhost:4200",
             "http://localhost:8081",
@@ -20,22 +19,36 @@ public class CorsFilter implements Filter {
     );
 
     @Override
-    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
-            throws IOException, ServletException {
+    public void doFilter(
+            ServletRequest req,
+            ServletResponse res,
+            FilterChain chain
+    ) throws IOException, ServletException {
+
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
 
         String origin = request.getHeader("Origin");
+
         if (origin != null && ALLOWED_ORIGINS.contains(origin)) {
             response.setHeader("Access-Control-Allow-Origin", origin);
+            response.setHeader("Vary", "Origin");
         }
 
-        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-        response.setHeader("Access-Control-Allow-Headers", "*");
+        response.setHeader(
+                "Access-Control-Allow-Methods",
+                "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+        );
+
+        response.setHeader(
+                "Access-Control-Allow-Headers",
+                "Authorization, Content-Type, Accept, Origin, X-Requested-With"
+        );
+
         response.setHeader("Access-Control-Allow-Credentials", "true");
 
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-            response.setStatus(HttpServletResponse.SC_OK);
+            response.setStatus(HttpServletResponse.SC_NO_CONTENT);
             return;
         }
 
