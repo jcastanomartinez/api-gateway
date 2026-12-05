@@ -21,6 +21,10 @@ spring:
               uri: ${CLIENTES_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/clientes/**
+            - id: document-service
+              uri: ${DOCUMENT_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/facturas/**/pdf
 
 server:
   port: 8080
